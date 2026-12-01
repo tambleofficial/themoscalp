@@ -24,3 +24,24 @@
 
 /rss.xml
   Content-Type: application/rss+xml; charset=utf-8
+
+/hero-v2.mp4
+  Cache-Control: public, max-age=31536000, immutable
+
+/hero-mobile-v2.mp4
+  Cache-Control: public, max-age=31536000, immutable
+
+/hero-poster-v2.webp
+  Cache-Control: public, max-age=31536000, immutable
+
+/favicon-tms-48.png
+  Cache-Control: public, max-age=86400
+
+/favicon-tms-192.png
+  Cache-Control: public, max-age=86400
+
+/edit
+  X-Robots-Tag: noindex
+
+/favicon.ico
+  Content-Type: image/vnd.microsoft.icon

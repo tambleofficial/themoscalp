@@ -1,1 +1,37 @@
-{"version":1,"include":["/*"],"exclude":["/assets/*","/content/*","/images/*","/sitemap.xml","/robots.txt","/rss.xml","/favicon.ico","/favicon-192.png","/favicon-48.png","/apple-touch-icon.png","/og-image.jpg","/logo.png","/support.js","/image-slot.js","/slots.js","/motion.js","/intro.js","/directors.js","/SiteNav.dc.html","/SiteFooter.dc.html","/icon-kakaotalk.svg","/icon-naver.svg","/icon-instagram.svg"]}
+{
+  "version": 1,
+  "include": [
+    "/*"
+  ],
+  "exclude": [
+    "/assets/*",
+    "/content/*",
+    "/images/*",
+    "/sitemap.xml",
+    "/robots.txt",
+    "/rss.xml",
+    "/favicon.ico",
+    "/favicon-192.png",
+    "/favicon-48.png",
+    "/apple-touch-icon.png",
+    "/og-image.jpg",
+    "/logo.png",
+    "/support.js",
+    "/image-slot.js",
+    "/slots.js",
+    "/motion.js",
+    "/intro.js",
+    "/directors.js",
+    "/SiteNav.dc.html",
+    "/SiteFooter.dc.html",
+    "/icon-kakaotalk.svg",
+    "/icon-naver.svg",
+    "/icon-instagram.svg",
+    "/hero.mp4",
+    "/hero-v2.mp4",
+    "/hero-mobile-v2.mp4",
+    "/hero-poster-v2.webp",
+    "/favicon-tms-48.png",
+    "/favicon-tms-192.png"
+  ]
+}

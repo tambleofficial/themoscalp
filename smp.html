@@ -2,17 +2,19 @@
 <html lang="ko">
 <head>
 <link rel="icon" href="/favicon.ico" sizes="48x48">
-<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-tms-48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-tms-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>SMP — THE MO SCALP</title>
-<meta name="description" content="정수리 · 가르마 · 헤어라인 · 삭발 · 기존 SMP 상담. 부위별 두피 디자인과 색상 설계.">
+<title>두피 SMP 부위별 디자인·상담 | THE MO SCALP</title>
+<meta name="description" content="정수리·가르마·헤어라인·삭발·기존 SMP 등 부위별 두피 디자인과 색상 설계 기준을 확인하세요.">
 <link rel="canonical" href="https://themoscalp.pages.dev/smp">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="THE MO SCALP">
-<meta property="og:title" content="SMP — THE MO SCALP">
-<meta property="og:description" content="정수리 · 가르마 · 헤어라인 · 삭발 · 기존 SMP 상담. 부위별 두피 디자인과 색상 설계.">
+<meta property="og:title" content="두피 SMP 부위별 디자인·상담 | THE MO SCALP">
+<meta property="og:description" content="정수리·가르마·헤어라인·삭발·기존 SMP 등 부위별 두피 디자인과 색상 설계 기준을 확인하세요.">
 <meta property="og:url" content="https://themoscalp.pages.dev/smp">
 <meta property="og:image" content="https://themoscalp.pages.dev/og-image.jpg">
 <meta property="og:locale" content="ko_KR">
@@ -25,6 +27,10 @@
 <script src="./support.js"></script>
 <link rel="stylesheet" href="/assets/tms-m.css?v=1">
 <script src="/assets/tms-fit.js?v=1" defer></script>
+<meta name="twitter:title" content="두피 SMP 부위별 디자인·상담 | THE MO SCALP">
+<meta name="twitter:description" content="정수리·가르마·헤어라인·삭발·기존 SMP 등 부위별 두피 디자인과 색상 설계 기준을 확인하세요.">
+<meta name="twitter:image" content="https://themoscalp.pages.dev/og-image.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://themoscalp.pages.dev/"},{"@type":"ListItem","position":2,"name":"두피 SMP","item":"https://themoscalp.pages.dev/smp"}]}</script>
 </head>
 <body>
 <x-dc>
@@ -164,7 +170,7 @@ class Component extends DCLogic {
       { id: 'part', en: 'PART', kr: '가르마', head: '가르마가 넓어 보여\n고민되는 경우.', copy: '가르마는 선을 따라 시선이 모이는 부위입니다.\n평소 나누는 방향과 양쪽의 밀도를 확인한 뒤\n선의 폭이 좁아 보이도록 밀도를 나눕니다.', checks: ['평소 가르마 방향과 위치', '가르마 양쪽의 모발 밀도', '스타일링 후 보이는 폭'] },
       { id: 'hairline', en: 'HAIRLINE', kr: '헤어라인 · M자', head: 'M자·헤어라인 주변의\n시각적 밀도 보완을 원하는 경우.', copy: '헤어라인은 얼굴 인상과 직접 연결됩니다.\n이마 비율과 잔모의 방향을 확인하고\n경계가 선처럼 끊어지지 않도록 앞쪽 밀도를 조절합니다.', checks: ['얼굴 비율과 이마 넓이', '잔모의 방향과 굵기', '라인 앞쪽에서 뒤쪽으로의 밀도 변화'] },
       { id: 'shaved', en: 'SHAVED', kr: '삭발 디자인', head: '삭발 스타일에서\n균일한 인상을 원하는 경우.', copy: '삭발 디자인은 두상 전체가 하나의 면으로 보입니다.\n모근 색과 피부 톤, 두상의 형태를 확인하고\n부위별 색 차이가 도드라지지 않도록 맞춥니다.', checks: ['두상 형태와 기존 모근 위치', '부위별 모근 색과 피부 톤', '헤어라인과 옆선의 형태'] },
-      { id: 'scar', en: 'SCAR', kr: '모발이식 흉터', head: '모발이식 흉터가\n신경 쓰이는 경우.', copy: '흉터 부위는 주변 두피와 질감과 톤이 다를 수 있습니다.\n흉터의 범위와 주변 모발의 밀도를 확인하고\n주변과 이어져 보이도록 색과 밀도를 맞춥니다.', checks: ['흉터의 위치와 폭', '흉터 부위와 주변 피부 톤 차이', '주변 모발의 길이와 밀도'] },
+      { id: 'density', en: 'DENSITY', kr: '전체 숱 보강', head: '모발이 전체적으로\n얇아 보이는 경우.', copy: '모발을 기른 상태에서도 사이사이 두피가 비쳐 보일 수 있습니다.\n남아 있는 모발의 길이와 분포를 확인하고\n모발 사이로 비치는 두피 톤을 낮추는 방향으로 밀도를 정합니다.', checks: ['모발 길이와 평소 스타일', '두피가 비쳐 보이는 범위', '모발 색과 두피 톤의 대비'] },
       { id: 'existing', en: 'EXISTING', kr: '기존 SMP 상담', head: '기존 SMP 결과의 색상·밀도·경계가\n신경 쓰이는 경우.', copy: '현재 남아 있는 색상과 범위를 먼저 확인한 뒤\n가능한 방향을 상담합니다.\n기존 작업 위에 더하는 것이 맞는지부터 함께 판단합니다.', checks: ['남아 있는 색의 톤과 퍼짐 정도', '기존 작업 범위와 경계', '현재 모발과의 색 차이'] },
     ].map((a, i) => ({
       ...a, no: String(i + 1).padStart(2, '0'), slot: 'smp-' + a.id, ph: a.kr + ' Close-up — 4:5',

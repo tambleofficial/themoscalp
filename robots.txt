@@ -1,5 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /edit
+Disallow: /api/
 Disallow: /SiteNav.dc.html
 Disallow: /SiteFooter.dc.html
 

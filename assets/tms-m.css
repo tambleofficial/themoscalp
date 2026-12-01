@@ -88,3 +88,5 @@
   footer > div:first-child > div:first-child { grid-column: 1 / -1; }
   footer { padding-top: 48px !important; }
 }
+
+@supports(overflow:clip){@media(max-width:759.98px){body{overflow-x:clip!important}}}
