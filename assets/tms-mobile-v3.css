@@ -160,3 +160,10 @@
   [data-tms-review-track] > div:not([data-tms-duplicate]):not(.tms-rail-nav){display:flex!important;flex-wrap:nowrap!important;gap:12px!important;overflow-x:auto!important;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0!important}
   [data-tms-review-track] > div:not([data-tms-duplicate]):not(.tms-rail-nav) > figure{flex:0 0 100%!important;width:100%!important;max-width:100%!important;scroll-snap-align:start}
 }
+
+@media(max-width:759.98px){
+  /* 수강생 후기: 사진을 위에 크게, 글은 아래로 (화살표가 글과 겹치지 않게) */
+  section[data-screen-label="10 Student Voice"] [data-tms-rail] > figure{grid-template-columns:minmax(0,1fr)!important;gap:14px!important;padding:12px 12px 18px!important;border-radius:6px}
+  section[data-screen-label="10 Student Voice"] [data-tms-rail] > figure > div:first-child{width:100%!important;aspect-ratio:4 / 5!important}
+  section[data-screen-label="10 Student Voice"] [data-tms-rail] > figure > div:last-child{padding:0 4px;gap:10px!important}
+}
