@@ -29,9 +29,9 @@
   [data-tms-review-track] > [data-tms-duplicate]{display:none!important}
   [data-tms-review-track] > .tms-mobile-rail-controls{margin-top:0}
   [data-tms-review-track] figure{max-width:100%!important}
-  section[data-screen-label="02 Where"] [data-mx=wlist]{order:-1;display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px!important;margin:0!important;padding:0!important;overflow:visible!important;scroll-snap-type:none}
-  section[data-screen-label="02 Where"] [data-mx=wlist] > button{grid-column:span 2;display:grid!important;min-height:44px;padding:7px 4px!important;max-width:100%;margin:0!important;background:#171717!important;border:1px solid #373431!important;border-radius:5px;color:#eeebe6!important}
-  section[data-screen-label="02 Where"] [data-mx=wlist] > button:nth-child(n+4){grid-column:span 3}
+  section[data-screen-label="02 Where"] [data-mx=wlist]{order:-1;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px!important;margin:0!important;padding:0!important;overflow:visible!important;scroll-snap-type:none}
+  section[data-screen-label="02 Where"] [data-mx=wlist] > button{display:grid!important;min-height:44px;padding:7px 4px!important;max-width:100%;margin:0!important;background:#171717!important;border:1px solid #373431!important;border-radius:5px;color:#eeebe6!important}
+  section[data-screen-label="02 Where"] [data-mx=wlist] > button:last-child{grid-column:1 / -1}
   section[data-screen-label="02 Where"] [data-mx=wlist] > button[data-tms-on="1"]{border-color:var(--tms-accent)!important;background:#2b1c17!important}
   section[data-screen-label="02 Where"] [data-mx=wlist] > button > span:first-child{display:grid!important;grid-template-columns:none!important;text-align:center;justify-content:center;gap:0!important}
   section[data-screen-label="02 Where"] [data-mx=wlist] > button > span:first-child > :not(:last-child),section[data-screen-label="02 Where"] [data-mx=wlist] > button > span:not(:first-child){display:none!important}
@@ -49,9 +49,9 @@
   [data-tms-director-tabs]{position:static!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px!important;border:0!important;overflow:visible!important;margin:0 0 12px!important}
   [data-tms-director-tabs] button{display:grid!important;grid-template-columns:1fr;justify-items:center;gap:4px!important;padding:8px 3px!important;min-height:59px;height:auto!important;border:1px solid #363331!important;border-radius:5px;background:#171717!important;white-space:normal!important;line-height:1.15;word-break:keep-all}
   [data-tms-director-tabs] button[data-tms-tab-line="#F05A24" i]{background:#2b1c17!important;border-color:var(--tms-accent)!important;color:#fff!important}
-  [data-tms-director-tabs] button span:first-child{display:none}
-  [data-tms-director-tabs] button span:nth-child(2){font-size:14px!important}
-  [data-tms-director-tabs] button span:nth-child(3){font-size:11px!important;line-height:1.3}
+  [data-tms-director-tabs] button > span:first-child{display:none}
+  [data-tms-director-tabs] button > span:nth-child(2){font-size:14px!important;color:inherit!important}
+  [data-tms-director-tabs] button > span:nth-child(3){font-size:11px!important;line-height:1.3}
   section[data-screen-label="Director"] article{gap:20px!important;padding-top:0!important}
   section[data-screen-label="Director"] article [data-m=unstick]{position:relative!important;top:auto!important;gap:10px!important}
   section[data-screen-label="Director"] article img{object-position:50% 20%}
@@ -122,4 +122,20 @@
   section[data-screen-label="Steps"] ~ * a[href^="#"],[data-progress-root] a[href^="#"]{min-height:44px}
   a[href^="tel:"],a[href^="mailto:"]{min-height:44px;display:inline-flex;align-items:center}
   section[data-screen-label="PROCESS Hero"] a[href^="#"]{min-height:44px;padding:0 12px!important}
+}
+
+@media(max-width:759.98px){
+  /* 넘기기 버튼: 어느 묶음의 것인지 보이게 하고, 위아래 섹션과 분리 */
+  .tms-mobile-rail-controls{grid-template-columns:auto 1fr auto;gap:10px;margin:22px 0 10px;padding:10px;border:1px solid #2b2b2b;border-radius:7px;background:#121212}
+  .tms-mobile-rail-controls > .tms-rail-label{grid-column:1 / -1;grid-row:1;text-align:left;font-size:12px;font-weight:700;color:#f3f1ec;letter-spacing:0}
+  .tms-mobile-rail-controls > button{grid-row:2}
+  .tms-mobile-rail-controls > span{grid-row:2;font-variant-numeric:tabular-nums}
+  section[data-screen-label] + section[data-screen-label]{border-top:1px solid #1d1d1d}
+  /* 번호·로마자 아이콘: 크기와 시작 위치를 첫 줄에 맞춤 */
+  section:is([data-screen-label="Philosophy"],[data-screen-label="Design Standard"],[data-screen-label="After Guide"],[data-screen-label="05 Curriculum"],[data-screen-label="06 Format"],[data-screen-label="04 Track"]) [data-m=row] > div > :first-child{
+    align-self:start!important;margin:1px 0 0!important;width:46px!important;height:46px!important;min-width:46px;flex:0 0 46px!important;aspect-ratio:1/1!important;display:flex!important;align-items:center;justify-content:center}
+  section:is([data-screen-label="Philosophy"],[data-screen-label="Design Standard"],[data-screen-label="After Guide"],[data-screen-label="05 Curriculum"],[data-screen-label="06 Format"],[data-screen-label="04 Track"]) [data-m=row] > div{
+    column-gap:14px!important;padding:14px 0!important;align-items:start!important}
+  section:is([data-screen-label="Philosophy"],[data-screen-label="Design Standard"],[data-screen-label="After Guide"],[data-screen-label="05 Curriculum"],[data-screen-label="06 Format"]) [data-m=row] > div + div{border-top:1px solid #1d1d1d}
+  section[data-screen-label="09 Process"] [data-m=row] > div{align-items:center!important}
 }

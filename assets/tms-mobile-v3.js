@@ -11,7 +11,8 @@
     const bar=document.createElement('div');bar.className='tms-mobile-rail-controls';bar.setAttribute('aria-label',label+' 탐색');
     const mk=(copy)=>{const b=document.createElement('button');b.type='button';b.textContent=copy;return b;};
     const prev=mk('이전'), next=mk('다음');const count=document.createElement('span');count.setAttribute('aria-live','polite');
-    bar.append(prev,count,next);el.before(bar);el.tabIndex=0;el.setAttribute('aria-label',label);el.addEventListener('keydown',e=>{if(e.target!==el||!mobile.matches)return;if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();go(e.key==='ArrowLeft'?-1:1);}});
+    const title=document.createElement('span');title.className='tms-rail-label';title.textContent=label;
+    bar.append(title,prev,count,next);el.before(bar);el.tabIndex=0;el.setAttribute('aria-label',label);el.addEventListener('keydown',e=>{if(e.target!==el||!mobile.matches)return;if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();go(e.key==='ArrowLeft'?-1:1);}});
     let timer=0,at=0;
     const children=()=>[...el.children];
     function update(){const left=el.getBoundingClientRect().left;const cards=children();if(!cards.length)return;at=cards.reduce((min,c,i)=>Math.abs(c.getBoundingClientRect().left-left)<Math.abs(cards[min].getBoundingClientRect().left-left)?i:min,0);count.textContent=String(at+1).padStart(2,'0')+' / '+String(cards.length).padStart(2,'0');prev.disabled=at===0;next.disabled=at>=cards.length-1;}
