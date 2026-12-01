@@ -8,16 +8,30 @@
   function rail(el,label) {
     if(!el||used.has(el)||el.children.length<2)return;
     used.add(el);el.dataset.tmsRail='';
-    const bar=document.createElement('div');bar.className='tms-mobile-rail-controls';bar.setAttribute('aria-label',label+' 탐색');
-    const mk=(copy)=>{const b=document.createElement('button');b.type='button';b.textContent=copy;return b;};
-    const prev=mk('이전'), next=mk('다음');const count=document.createElement('span');count.setAttribute('aria-live','polite');
-    const title=document.createElement('span');title.className='tms-rail-label';title.textContent=label;
-    bar.append(title,prev,count,next);el.before(bar);el.tabIndex=0;el.setAttribute('aria-label',label);el.addEventListener('keydown',e=>{if(e.target!==el||!mobile.matches)return;if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();go(e.key==='ArrowLeft'?-1:1);}});
-    let timer=0,at=0;
-    const children=()=>[...el.children];
-    function update(){const left=el.getBoundingClientRect().left;const cards=children();if(!cards.length)return;at=cards.reduce((min,c,i)=>Math.abs(c.getBoundingClientRect().left-left)<Math.abs(cards[min].getBoundingClientRect().left-left)?i:min,0);count.textContent=String(at+1).padStart(2,'0')+' / '+String(cards.length).padStart(2,'0');prev.disabled=at===0;next.disabled=at>=cards.length-1;}
-    const go=d=>{if(!mobile.matches)return;const c=children()[at+d];if(!c)return;const x=el.scrollLeft+c.getBoundingClientRect().left-el.getBoundingClientRect().left;el.scrollTo({left:x,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});};
-    prev.onclick=()=>go(-1);next.onclick=()=>go(1);el.addEventListener('scroll',()=>{cancelAnimationFrame(timer);timer=requestAnimationFrame(update);},{passive:true});update();
+    const host=el.parentElement;if(!host)return;
+    if(getComputedStyle(host).position==='static')host.style.position='relative';
+    const nav=document.createElement('div');nav.className='tms-rail-nav';
+    const mk=(dir,txt)=>{const b=document.createElement('button');b.type='button';b.className='tms-rail-arrow';b.dataset.dir=dir;b.textContent=txt;b.setAttribute('aria-label',label+(dir==='prev'?' 이전 사진':' 다음 사진'));return b;};
+    const prev=mk('prev','‹'), next=mk('next','›');
+    const count=document.createElement('span');count.className='tms-rail-count';count.setAttribute('aria-live','polite');
+    nav.append(prev,next,count);host.appendChild(nav);
+    el.tabIndex=0;el.setAttribute('aria-label',label);
+    const cards=()=>[...el.children];
+    let at=0,raf=0;
+    function update(){
+      const left=el.getBoundingClientRect().left,list=cards();if(!list.length)return;
+      at=list.reduce((m,c,i)=>Math.abs(c.getBoundingClientRect().left-left)<Math.abs(list[m].getBoundingClientRect().left-left)?i:m,0);
+      count.textContent=(at+1)+' / '+list.length;
+      prev.disabled=at===0;next.disabled=at>=list.length-1;
+      const card=list[at];const img=card&&(card.querySelector('image-slot,img,iframe')||card);
+      if(img){const r=img.getBoundingClientRect(),h=host.getBoundingClientRect();const y=r.top-h.top+Math.min(r.height,420)/2;if(y>0)nav.style.setProperty('--tms-nav-y',Math.round(y)+'px');}
+    }
+    const go=d=>{const c=cards()[at+d];if(!c)return;const x=el.scrollLeft+c.getBoundingClientRect().left-el.getBoundingClientRect().left;el.scrollTo({left:x,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});};
+    prev.onclick=()=>go(-1);next.onclick=()=>go(1);
+    el.addEventListener('scroll',()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(update);},{passive:true});
+    el.addEventListener('keydown',e=>{if(e.target!==el||!mobile.matches)return;if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();go(e.key==='ArrowLeft'?-1:1);}});
+    addEventListener('resize',()=>requestAnimationFrame(update),{passive:true});
+    update();setTimeout(update,600);setTimeout(update,1800);
   }
   function layout(){
     if(!mobile.matches)return;
