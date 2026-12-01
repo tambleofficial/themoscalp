@@ -26,8 +26,8 @@
 <script src="./slots.js?v=1"></script>
 <script src="./support.js"></script>
 <link rel="stylesheet" href="/assets/tms-m.css?v=1">
-<link rel="stylesheet" href="/assets/tms-mobile-v3.css?v=20261201c">
-<script src="/assets/tms-mobile-v3.js?v=20261201c" defer></script>
+<link rel="stylesheet" href="/assets/tms-mobile-v3.css?v=20261201d">
+<script src="/assets/tms-mobile-v3.js?v=20261201d" defer></script>
 <meta name="twitter:title" content="대구경북 SMP 1:1 교육 | THE MO SCALP">
 <meta name="twitter:description" content="에어닷 SMP 대구경북 교육지사 더모스칼프. 색상 상담과 밀도 설계, 실제 작업 방식을 다루는 1:1 교육을 안내합니다.">
 <meta name="twitter:image" content="https://themoscalp.pages.dev/og-image.jpg">
@@ -45,7 +45,7 @@
     a{color:#F3F1EC}a:hover{color:#F05A24}
     ::selection{background:#F05A24;color:#090909}
   </style>
-  <script src="/assets/tms-photo-fit.js?v=20261201c" defer></script>
+  <script src="/assets/tms-photo-fit.js?v=20261201d" defer></script>
 <script src="./image-slot.js"></script>
 </helmet>
 <dc-import name="SiteNav" active="education" hint-size="100%,0px"></dc-import>
@@ -201,7 +201,6 @@
       <h2 data-reveal="up" style="margin:0;font-size:clamp(36px,4.6vw,72px);font-weight:800;line-height:1.18;letter-spacing:-.04em">진단에서 실습까지,<br>네 단계 모듈.</h2>
       <div data-reveal="up" data-delay="120" style="align-self:end;justify-self:end;display:flex;flex-direction:column;gap:14px;align-items:flex-end;text-align:right">
         <p style="margin:0;font-size:17px;line-height:1.85;color:#AAA7A1">이전 단계를 확인한 뒤 다음 단계로 넘어갑니다.<br>순서대로 쌓이는 1:1 커리큘럼입니다.</p>
-        <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.14em;color:#AAA7A1;border:1px dashed #3a3a3a;padding:8px 12px;white-space:nowrap">구성안 — 과정별 세부 내용은 상담 후 확정</span>
       </div>
     </div>
     <div style="overflow-x:auto;scrollbar-width:none;margin-top:clamp(56px,6vw,96px);padding:16px 0 8px">
@@ -280,7 +279,6 @@
       </div>
     </div>
   </div>
-  <div style="max-width:1440px;margin:clamp(56px,6vw,96px) auto 0;padding:20px 24px;border:1px dashed #3a3a3a;font-size:14px;line-height:1.7;color:#AAA7A1">세부 커리큘럼 · 교육 기간 · 수강료는 확정 후 반영됩니다. 현재는 상담을 통해 개별 안내합니다.</div>
 </section>
 
 <section data-screen-label="07 Outcome" style="background:#000;padding:clamp(96px,11vw,168px) clamp(20px,4vw,56px)">
@@ -383,7 +381,6 @@
     <div style="display:flex;justify-content:space-between;gap:16px;padding-top:14px;border-top:1px solid #292929;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.16em;color:#AAA7A1"><span style="color:#F05A24">10</span><span>STUDENT VOICE</span></div>
     <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;margin-top:clamp(48px,6vw,96px)">
       <h2 data-reveal="up" style="margin:0;font-size:clamp(36px,4.6vw,72px);font-weight:800;line-height:1.18;letter-spacing:-.04em">먼저 배운<br>원장님들의 이야기.</h2>
-      <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.14em;color:#AAA7A1;border:1px dashed #3a3a3a;padding:8px 12px">실제 수강 후기만 입력</span>
     </div>
     <div data-mx="swipe voices" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,max(280px,calc((100% - 48px) / 3))),1fr));gap:24px;margin-top:clamp(48px,5vw,80px)">
       <sc-for list="{{ voices }}" as="v" hint-placeholder-count="3">
@@ -391,8 +388,8 @@
           <div style="position:relative;aspect-ratio:4/5;background:#1B1B1B;color:#AAA7A1"><image-slot id="{{ v.slot }}" shape="rect" placeholder="수강생 / 작업물"></image-slot></div>
           <div style="display:flex;flex-direction:column;gap:14px">
             <span style="display:flex;justify-content:space-between;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.12em"><span style="color:#F05A24">STUDENT {{ v.no }}</span><span style="color:#AAA7A1">{{ v.track }}</span></span>
-            <blockquote data-sj-id="edu-voice-{{ $index }}" style="margin:0;flex:1;font-size:15px;line-height:1.75;color:#AAA7A1">수강 후기 원문을 입력하세요.</blockquote>
-            <figcaption style="font-size:13px;color:#F3F1EC">원장님 성함 · 지역</figcaption>
+            <blockquote data-sj-id="edu-voice-{{ $index }}" style="margin:0;flex:1;font-size:15px;line-height:1.75;color:#AAA7A1"></blockquote>
+            <figcaption style="font-size:13px;color:#F3F1EC"></figcaption>
           </div>
         </figure>
       </sc-for>
