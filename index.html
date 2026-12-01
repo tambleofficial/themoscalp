@@ -26,7 +26,8 @@
 <script src="./slots.js?v=1"></script>
 <script src="./support.js"></script>
 <link rel="stylesheet" href="/assets/tms-m.css?v=1">
-<script src="/assets/tms-fit.js?v=1" defer></script>
+<link rel="stylesheet" href="/assets/tms-mobile-v3.css">
+<script src="/assets/tms-mobile-v3.js" defer></script>
 <meta name="twitter:title" content="대구 두피 SMP 디자인 스튜디오 | THE MO SCALP">
 <meta name="twitter:description" content="대구 두피 SMP 디자인 스튜디오 더모스칼프. 정수리·가르마·헤어라인·삭발 등 두피 상태와 모발 방향에 맞는 디자인을 상담합니다.">
 <meta name="twitter:image" content="https://themoscalp.pages.dev/og-image.jpg">
@@ -46,7 +47,8 @@
     a{color:#F3F1EC}a:hover{color:#F05A24}
     ::selection{background:#F05A24;color:#090909}
   </style>
-  <script src="./image-slot.js"></script>
+  <script src="/assets/tms-photo-fit.js" defer></script>
+<script src="./image-slot.js?v=tms-mobile-v3"></script>
 </helmet>
 <dc-import name="SiteNav" active="home" hint-size="100%,0px"></dc-import>
 <div ref="{{ introRef }}" onClick="{{ skipIntro }}" style="position:fixed;inset:0;z-index:100;background:#000;cursor:pointer">
@@ -111,7 +113,7 @@
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:clamp(24px,4vw,64px);margin-top:clamp(56px,6vw,96px);align-items:stretch">
       <div data-mx="wframe" data-reveal="mask" style="position:relative;aspect-ratio:4/5;max-height:82svh;width:100%;overflow:hidden;background:#111;color:#AAA7A1">
         <sc-for list="{{ areas }}" as="a" hint-placeholder-count="1">
-          <div style="position:absolute;inset:0;opacity:{{ a.op }};transform:scale({{ a.sc }});transition:opacity .7s ease,transform 1.4s cubic-bezier(.2,.7,.1,1);pointer-events:{{ a.pe }}"><image-slot id="{{ a.slot }}" shape="rect" placeholder="{{ a.ph }}"></image-slot></div>
+          <div data-tms-on="{{ a.op }}" style="position:absolute;inset:0;opacity:{{ a.op }};transform:scale({{ a.sc }});transition:opacity .7s ease,transform 1.4s cubic-bezier(.2,.7,.1,1);pointer-events:{{ a.pe }}"><image-slot id="{{ a.slot }}" shape="rect" placeholder="{{ a.ph }}"></image-slot></div>
         </sc-for>
         <div style="position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,rgba(0,0,0,.85) 0%,transparent 45%)"></div>
         <span style="position:absolute;left:16px;top:16px;width:18px;height:18px;border-left:1px solid #F05A24;border-top:1px solid #F05A24;pointer-events:none"></span>
@@ -125,7 +127,7 @@
       </div>
       <div data-mx="wlist" style="display:flex;flex-direction:column;justify-content:flex-end;border-bottom:1px solid #292929">
         <sc-for list="{{ areas }}" as="a" hint-placeholder-count="5">
-          <button onClick="{{ a.go }}" onMouseEnter="{{ a.go }}" style="appearance:none;cursor:pointer;background:none;border:0;border-top:1px solid #292929;padding:clamp(18px,2vw,28px) 0;display:flex;flex-direction:column;gap:12px;text-align:left;font-family:inherit;color:{{ a.color }};transition:color .35s">
+          <button aria-pressed="{{ a.op == 1 }}" data-tms-on="{{ a.op }}" onClick="{{ a.go }}" onMouseEnter="{{ a.go }}" style="appearance:none;cursor:pointer;background:none;border:0;border-top:1px solid #292929;padding:clamp(18px,2vw,28px) 0;display:flex;flex-direction:column;gap:12px;text-align:left;font-family:inherit;color:{{ a.color }};transition:color .35s">
             <span style="display:grid;grid-template-columns:56px 1fr auto;align-items:baseline;gap:12px;width:100%">
               <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.12em;color:{{ a.numColor }}">{{ a.no }}</span>
               <span style="font-size:clamp(28px,3.4vw,56px);font-weight:800;letter-spacing:-.045em;line-height:1">{{ a.en }}</span>
@@ -316,7 +318,7 @@
             <div style="position:absolute;inset:0;clip-path:inset(0 {{ c.clipR }}% 0 0);background:#1B1B1B"><image-slot id="{{ c.beforeSlot }}" shape="rect" placeholder="{{ c.beforePh }}"></image-slot></div>
             <span style="position:absolute;left:10px;bottom:10px;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.16em;background:#090909;color:#F3F1EC;padding:4px 8px;pointer-events:none">BEFORE</span>
             <span style="position:absolute;right:10px;bottom:10px;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.16em;background:#F05A24;color:#090909;padding:4px 8px;pointer-events:none">AFTER</span>
-            <div onPointerDown="{{ c.onDown }}" style="position:absolute;top:0;bottom:0;left:{{ c.pos }}%;width:44px;margin-left:-22px;cursor:ew-resize;touch-action:none;z-index:3;display:flex;justify-content:center;align-items:center">
+            <div role="slider" tabindex="0" aria-label="시술 전후 비교" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ c.pos }}" onKeyDown="{{ c.onKey }}" onPointerDown="{{ c.onDown }}" style="position:absolute;top:0;bottom:0;left:{{ c.pos }}%;width:44px;margin-left:-22px;cursor:ew-resize;touch-action:none;z-index:3;display:flex;justify-content:center;align-items:center">
               <span style="position:absolute;top:0;bottom:0;left:21px;width:2px;background:#F05A24"></span>
               <span style="position:relative;width:32px;height:32px;background:#F05A24;color:#090909;display:flex;align-items:center;justify-content:center;font-family:'IBM Plex Mono',monospace;font-size:12px">↔</span>
             </div>
@@ -581,7 +583,7 @@ class Component extends DCLogic {
       }
       const ap = cl((now - this.a0) / 5000);
       if (this.areaBar.current) this.areaBar.current.style.transform = `scaleX(${ap})`;
-      if (ap >= 1) this.goArea((this.state.area + 1) % 5);
+      if (ap >= 1 && !matchMedia('(max-width:759.98px)').matches) this.goArea((this.state.area + 1) % 5);
       const tr = this.trackRef.current, a = this.marqARef.current;
       if (tr && a) {
         if (!this._mw || now - this._mwT > 1000) { this._mw = a.offsetWidth; this._mwT = now; } const half = this._mw;
@@ -634,8 +636,8 @@ class Component extends DCLogic {
       const p = Math.max(0, Math.min(100, (ev.clientX - r.left) / r.width * 100));
       this.setState(s => ({ ba: { ...s.ba, [id]: p } }));
     };
-    const up = () => { window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); };
-    window.addEventListener('pointermove', move); window.addEventListener('pointerup', up);
+    const up = () => { window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', up); };
+    window.addEventListener('pointermove', move); window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up);
     move(e);
   }
   embed(url) {
@@ -685,7 +687,11 @@ class Component extends DCLogic {
     ];
     const cases = CR.map((c, i) => {
       const id = 'c' + (i + 1), pos = this.state.ba[id];
-      return { no: String(i + 1).padStart(3, '0'), area: c[0], head: c[1], fields: [['시작 상태', c[2]], ['상담 포인트', c[3]], ['디자인 방향', c[4]], ['작업 범위', c[5]]].map(([k, v]) => ({ k, v })), pos, clipR: 100 - pos, beforeSlot: `case-${id}-before`, afterSlot: `case-${id}-after`, beforePh: `${c[0]} BEFORE`, afterPh: `${c[0]} AFTER`, onDown: e => this.startDrag(id, e) };
+      return { no: String(i + 1).padStart(3, '0'), area: c[0], head: c[1], fields: [['시작 상태', c[2]], ['상담 포인트', c[3]], ['디자인 방향', c[4]], ['작업 범위', c[5]]].map(([k, v]) => ({ k, v })), pos, clipR: 100 - pos, beforeSlot: `case-${id}-before`, afterSlot: `case-${id}-after`, beforePh: `${c[0]} BEFORE`, afterPh: `${c[0]} AFTER`, onDown: e => this.startDrag(id, e), onKey: e => {
+        if (!['ArrowLeft','ArrowRight','Home','End'].includes(e.key)) return;
+        e.preventDefault();
+        this.setState(s => { const n=s.ba[id] ?? 50; const v=e.key==='Home'?0:e.key==='End'?100:n+(e.key==='ArrowLeft'?-5:5); return {ba:{...s.ba,[id]:Math.max(0,Math.min(100,v))}}; });
+      } };
     });
     const reels = [['reel1', '정수리 작업 과정'], ['reel2', '헤어라인 디테일'], ['reel3', '색상 상담 과정']].map(([prop, title], i) => {
       const DEF = { reel1: 'https://www.instagram.com/reel/DfoPQgxTsTl/', reel2: 'https://www.instagram.com/reel/DfWDRAgTEf5/', reel3: 'https://www.instagram.com/reel/DeG1iJFzF98/' };

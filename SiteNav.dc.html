@@ -53,7 +53,11 @@
 </sc-if>
 <sc-if value="{{ mobile }}" hint-placeholder-val="{{ false }}">
   <div style="position:fixed;left:0;right:0;bottom:0;z-index:58;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(9,9,9,.94);border-top:1px solid #1B1B1B;font-family:'Pretendard Variable',Pretendard,system-ui,sans-serif">
-    <a href="http://pf.kakao.com/_BPxoxln" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;height:52px;background:#F05A24;color:#090909;text-decoration:none;font-size:16px;font-weight:700">카카오 상담하기</a>
+    <div style="display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:8px">
+      <a href="tel:010-7932-7927" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:52px;background:#171717;border:1px solid #3a3734;color:#F3F1EC;text-decoration:none;font-size:14px;font-weight:700">전화<span style="font-size:10px;color:#AAA7A1;letter-spacing:.04em">바로 연결</span></a>
+      <a href="http://pf.kakao.com/_BPxoxln" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;height:52px;background:#F05A24;color:#090909;text-decoration:none;font-size:16px;font-weight:700">카카오 상담하기</a>
+      <a href="https://map.naver.com/p/entry/place/2050630772" target="_blank" rel="noopener" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:52px;background:#171717;border:1px solid #3a3734;color:#F3F1EC;text-decoration:none;font-size:14px;font-weight:700">길찾기<span style="font-size:10px;color:#AAA7A1;letter-spacing:.04em">네이버 지도</span></a>
+    </div>
   </div>
 </sc-if>
 </x-dc>

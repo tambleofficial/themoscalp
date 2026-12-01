@@ -26,7 +26,8 @@
 <script src="./slots.js?v=1"></script>
 <script src="./support.js"></script>
 <link rel="stylesheet" href="/assets/tms-m.css?v=1">
-<script src="/assets/tms-fit.js?v=1" defer></script>
+<link rel="stylesheet" href="/assets/tms-mobile-v3.css">
+<script src="/assets/tms-mobile-v3.js" defer></script>
 <meta name="twitter:title" content="두피 SMP 부위별 디자인·상담 | THE MO SCALP">
 <meta name="twitter:description" content="정수리·가르마·헤어라인·삭발·기존 SMP 등 부위별 두피 디자인과 색상 설계 기준을 확인하세요.">
 <meta name="twitter:image" content="https://themoscalp.pages.dev/og-image.jpg">
@@ -44,7 +45,8 @@
     a{color:#F3F1EC}a:hover{color:#F05A24}
     ::selection{background:#F05A24;color:#090909}
   </style>
-  <script src="./image-slot.js"></script>
+  <script src="/assets/tms-photo-fit.js" defer></script>
+<script src="./image-slot.js"></script>
 </helmet>
 <dc-import name="SiteNav" active="smp" hint-size="100%,0px"></dc-import>
 
@@ -60,9 +62,9 @@
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(24px,4vw,56px);align-items:end">
       <p data-reveal="up" data-delay="700" style="margin:0;font-size:clamp(20px,2vw,28px);font-weight:700;line-height:1.4;letter-spacing:-.02em">보이는 위치가 다르면<br>설계도 달라집니다.</p>
       <div data-reveal="up" data-delay="800" style="display:grid">
-        <nav style="display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end">
+        <nav data-tms-smp-nav="" aria-label="두피 시술 빠른 메뉴" style="display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end">
           <sc-for list="{{ anchors }}" as="a" hint-placeholder-count="5">
-            <a href="{{ a.href }}" style="display:flex;gap:8px;align-items:center;height:36px;padding:0 14px;border:1px solid #292929;color:#AAA7A1;text-decoration:none;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.14em;white-space:nowrap" style-hover="border-color:#F05A24;color:#F3F1EC"><span style="color:#F05A24">{{ a.no }}</span>{{ a.label }}</a>
+            <a href="{{ a.href }}" style="display:flex;gap:8px;align-items:center;height:36px;padding:0 14px;border:1px solid #292929;color:#AAA7A1;text-decoration:none;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.14em;white-space:nowrap" style-hover="border-color:#F05A24;color:#F3F1EC"><span style="color:#F05A24">{{ a.no }}</span><span>{{ a.label }}</span></a>
           </sc-for>
         </nav>
       </div>

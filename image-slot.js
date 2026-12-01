@@ -296,7 +296,7 @@
     // same left/top/width/height in frame-%, computed by _applyView(), so the
     // inside-mask crop and the outside-mask spill stay pixel-aligned.
     '.frame img{position:absolute;max-width:none;transform:translate(-50%,-50%);' +
-    '  -webkit-user-drag:none;user-select:none;touch-action:none}' +
+    '  -webkit-user-drag:none;user-select:none;touch-action:pan-y pinch-zoom}' +
     // Reframe mode (double-click): the full image spills past the mask. The
     // spill layer is sized to the IMAGE bounds so its corners are where the
     // resize handles belong. The ghost <img> inside is translucent; the real
@@ -684,6 +684,7 @@
       // Wheel zoom stays available inside reframe mode as a trackpad nicety —
       // zooms toward the cursor (offset' = cursor·(1-k) + offset·k).
       this.addEventListener('wheel', (e) => {
+        if (!this.hasAttribute('data-reframe')) return; // 사진 위에서도 페이지 스크롤이 되게 둔다
         if (!this.hasAttribute('data-reframe')) return;
         e.preventDefault();
         const r = this.getBoundingClientRect();
@@ -1096,7 +1097,14 @@
       if (stored && stored.u && !/^(data:image\/|\/?images\/|\/assets\/uploads\/)/i.test(stored.u)) stored = null;
       const srcAttr = this.getAttribute('src') || '';
       this._userUrl = (stored && stored.u) || null;
-      const url = this._userUrl || srcAttr;
+      let url = this._userUrl || srcAttr;
+      // 틀 비율에 맞춰 배경만 넓힌 사진(블러 채움 대체). 고객이 올린 사진에는 적용하지 않는다.
+      const fitMap = window.__TMS_PHOTO_FIT || null;
+      if (fitMap && url && !new URLSearchParams(location.search).has('_cms')) {
+        const abs = new URL(url, location.href);
+        const fit = fitMap[this.id];
+        if (fit && abs.origin === location.origin && abs.pathname === '/images/' + this.id + '.webp') url = fit;
+      }
       // Don't clobber an in-flight reframe with a store-triggered re-render.
       if (!this.hasAttribute('data-reframe')) {
         this._view = {
