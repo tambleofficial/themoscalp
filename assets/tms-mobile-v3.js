@@ -5,33 +5,37 @@
   const section=n=>document.querySelector('section[data-screen-label="'+n+'"]');
   const used=new WeakSet();
   const titles={'08 Case':'작업 사례','Recognition':'수상과 인증','Space':'작업실 사진','04 Dot + Reels':'인스타그램 영상','02 Learn':'교육 내용','08b Academy Record':'교육 활동','10 Student Voice':'수강생 후기','11 Reviews':'방문 후기','Review':'방문 후기'};
+  const CHEV={prev:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 2.5 5 8l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',next:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 2.5 11 8l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'};
+  const rails=new Map();
   function rail(el,label) {
-    if(!el||used.has(el)||el.children.length<2)return;
-    used.add(el);el.dataset.tmsRail='';
+    if(!el||el.children.length<2)return;
+    el.dataset.tmsRail='';
+    if(rails.has(el)){rails.get(el).update();return;}
     const host=el.parentElement;if(!host)return;
     if(getComputedStyle(host).position==='static')host.style.position='relative';
     const nav=document.createElement('div');nav.className='tms-rail-nav';
-    const mk=(dir,txt)=>{const b=document.createElement('button');b.type='button';b.className='tms-rail-arrow';b.dataset.dir=dir;b.textContent=txt;b.setAttribute('aria-label',label+(dir==='prev'?' 이전 사진':' 다음 사진'));return b;};
-    const prev=mk('prev','‹'), next=mk('next','›');
-    const count=document.createElement('span');count.className='tms-rail-count';count.setAttribute('aria-live','polite');
+    const mk=dir=>{const b=document.createElement('button');b.type='button';b.className='tms-rail-arrow';b.dataset.dir=dir;b.innerHTML=CHEV[dir];b.setAttribute('aria-label',label+(dir==='prev'?' 이전':' 다음'));return b;};
+    const prev=mk('prev'),next=mk('next');const count=document.createElement('span');count.className='tms-rail-count';count.setAttribute('aria-live','polite');
     nav.append(prev,next,count);host.appendChild(nav);
     el.tabIndex=0;el.setAttribute('aria-label',label);
-    const cards=()=>[...el.children];
-    let at=0,raf=0;
+    const cards=()=>[...el.children];let at=0,raf=0;
     function update(){
-      const left=el.getBoundingClientRect().left,list=cards();if(!list.length)return;
-      at=list.reduce((m,c,i)=>Math.abs(c.getBoundingClientRect().left-left)<Math.abs(list[m].getBoundingClientRect().left-left)?i:m,0);
-      count.textContent=(at+1)+' / '+list.length;
-      prev.disabled=at===0;next.disabled=at>=list.length-1;
-      const card=list[at];const img=card&&(card.querySelector('image-slot,img,iframe')||card);
-      if(img){const r=img.getBoundingClientRect(),h=host.getBoundingClientRect();const y=r.top-h.top+Math.min(r.height,420)/2;if(y>0)nav.style.setProperty('--tms-nav-y',Math.round(y)+'px');}
+      if(!nav.isConnected)host.appendChild(nav);
+      const list=cards();if(!list.length)return;
+      const er=el.getBoundingClientRect(),hr=host.getBoundingClientRect();
+      at=list.reduce((m,c,i)=>Math.abs(c.getBoundingClientRect().left-er.left)<Math.abs(list[m].getBoundingClientRect().left-er.left)?i:m,0);
+      count.textContent=(at+1)+' / '+list.length;prev.disabled=at===0;next.disabled=at>=list.length-1;
+      nav.style.setProperty('--tms-nav-l',Math.round(er.left-hr.left)+'px');nav.style.setProperty('--tms-nav-w',Math.round(er.width)+'px');
+      const card=list[at];const media=card.querySelector('image-slot,iframe,img,[style*="aspect-ratio"]')||card;const mr=media.getBoundingClientRect();
+      const top=mr.top-hr.top,h=Math.min(mr.height||300,460);
+      nav.style.setProperty('--tms-nav-y',Math.round(top+h/2)+'px');nav.style.setProperty('--tms-count-y',Math.round(top+10)+'px');
     }
-    const go=d=>{const c=cards()[at+d];if(!c)return;const x=el.scrollLeft+c.getBoundingClientRect().left-el.getBoundingClientRect().left;el.scrollTo({left:x,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});};
+    const go=d=>{const c=cards()[at+d];if(!c)return;el.scrollTo({left:el.scrollLeft+c.getBoundingClientRect().left-el.getBoundingClientRect().left,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});};
     prev.onclick=()=>go(-1);next.onclick=()=>go(1);
     el.addEventListener('scroll',()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(update);},{passive:true});
     el.addEventListener('keydown',e=>{if(e.target!==el||!mobile.matches)return;if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();go(e.key==='ArrowLeft'?-1:1);}});
     addEventListener('resize',()=>requestAnimationFrame(update),{passive:true});
-    update();setTimeout(update,600);setTimeout(update,1800);
+    rails.set(el,{update});update();setTimeout(update,700);setTimeout(update,2000);
   }
   function layout(){
     if(!mobile.matches)return;
@@ -66,5 +70,5 @@
   }
   let frame=0;function schedule(){if(frame||!mobile.matches)return;frame=requestAnimationFrame(()=>{frame=0;layout();topButton();});}
   new MutationObserver(schedule).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['data-tms-on']});
-  mobile.addEventListener('change',schedule);addEventListener('load',schedule);schedule();[350,1100,2600].forEach(x=>setTimeout(schedule,x));
+  mobile.addEventListener('change',schedule);addEventListener('load',schedule);let lastChk=0;addEventListener('scroll',()=>{const n=Date.now();if(mobile.matches&&n-lastChk>700){lastChk=n;schedule();}},{passive:true});schedule();[350,1100,2600].forEach(x=>setTimeout(schedule,x));
 })();
