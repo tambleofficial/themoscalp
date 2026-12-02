@@ -29,10 +29,13 @@ export function inject(html, data, extraHead = '', serverText = true) {
 const BOT_RE = /Yeti|NaverBot|Googlebot|Google-InspectionTool|GoogleOther|AdsBot-Google|bingbot|DuckDuckBot|Daum|Daumoa|kakaotalk-scrap|facebookexternalhit|Twitterbot|Slurp|Applebot|ia_archiver|SemrushBot|AhrefsBot/i;
 const SEO_PAGES = { '/': 'index', '/index.html': 'index', '/brand': 'brand', '/smp': 'smp', '/case': 'case', '/process': 'process', '/contact': 'contact', '/education': 'education' };
 const MAIN_HOST = 'themoscalp.co.kr';
+// 네이버·구글 소유확인 파일: 주소 변경(.html 제거) 없이 바로 200 으로 응답
+const VERIFY_FILES = {"/navercee4ffeb1fd657dce8711bc4e002b204.html":"naver-site-verification: navercee4ffeb1fd657dce8711bc4e002b204.html","/google62dbab7ae2046d65.html":"google-site-verification: google62dbab7ae2046d65.html"};
 
 export async function onRequest(ctx) {
   const url = new URL(ctx.request.url);
   const p = url.pathname;
+  if (VERIFY_FILES[p]) return new Response(VERIFY_FILES[p], { headers: { 'content-type': 'text/html; charset=utf-8' } });
   // 임시 주소(pages.dev)·www 로 들어오면 대표 도메인으로 영구 이동 (미리보기 브랜치 주소는 제외)
   if ((url.hostname === 'themoscalp.pages.dev' || url.hostname === 'www.' + MAIN_HOST) && !p.startsWith('/api/')) {
     return Response.redirect('https://' + MAIN_HOST + p + url.search, 301);
