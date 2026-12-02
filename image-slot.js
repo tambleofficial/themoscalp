@@ -1098,6 +1098,7 @@
       const srcAttr = this.getAttribute('src') || '';
       this._userUrl = (stored && stored.u) || null;
       let url = this._userUrl || srcAttr;
+      if (this._img) this._img.alt = this.getAttribute('alt') || (window.__TMS_ALT && window.__TMS_ALT[this.id]) || '';
       // 틀 비율에 맞춰 배경만 넓힌 사진(블러 채움 대체). 고객이 올린 사진에는 적용하지 않는다.
       const fitMap = window.__TMS_PHOTO_FIT || null;
       if (fitMap && url && !new URLSearchParams(location.search).has('_cms')) {

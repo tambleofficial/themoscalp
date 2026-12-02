@@ -2,7 +2,8 @@ User-agent: *
 Allow: /
 Disallow: /edit
 Disallow: /api/
+Disallow: /seo/
 Disallow: /SiteNav.dc.html
 Disallow: /SiteFooter.dc.html
 
-Sitemap: https://themoscalp.pages.dev/sitemap.xml
+Sitemap: https://themoscalp.co.kr/sitemap.xml
